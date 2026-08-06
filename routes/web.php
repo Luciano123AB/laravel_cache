@@ -11,6 +11,8 @@ Route::get('/', function () {
         return User::all();
     });
 
+    Cache::store('database')->add('name', 'Luciano Eduardo', Carbon::now()->addSeconds(100));
+
     dd($cache);
 
     return view('welcome');
