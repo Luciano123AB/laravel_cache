@@ -1,19 +1,19 @@
 <?php
 
-use App\Models\User;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    Cache::store('database')->putMany([
+        'teste01' => 'Teste',
+        'teste02' => 30,
+        'name' => 'Luciano Eduardo'
+    ], 10);
 
-    $cache = Cache::remember('users', Carbon::now()->addSeconds(100), function () {
-        return User::all();
-    });
-
-    Cache::store('database')->add('name', 'Luciano Eduardo', Carbon::now()->addSeconds(100));
-
-    dd($cache);
+    dd(Cache::store('database')->many([
+        'name',
+        'teste02'
+    ]));
 
     return view('welcome');
 });
